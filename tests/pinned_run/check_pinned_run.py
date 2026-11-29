@@ -36,9 +36,11 @@ def ranks_table():
     # source and let a reader check what arrived, so it carries the repo, the inputs commit and a hash of the rows.
     # Both prefixes are 16 hex (64 bits): 8 hex of the code hash was a 32-bit target anyone can hit with a few
     # billion sha256 calls, so a forged table_guard.py could have matched it (fieldnotes-ai asked, 29 Nov).
+    # A prefix stops a forger, not the author (two tables sharing 16 hex cost ~2^32 work), so line 1 says in its own
+    # words that the full digests below are the ones to hold the author to (fieldnotes-ai, 29 Nov).
     rows = buf.getvalue()
     first = (f"# ranking of the run, github.com/ikorfale/errata-ipd-tournament@{INPUTS_COMMIT[:7]} drand {n} rr;"
-             f" rows_sha256 {sha_text(rows)[:16]} code {code[:16]}; full header below")
+             f" rows_sha256 {sha_text(rows)[:16]}.. code {code[:16]}..; prefixes: the full digests below bind")
     assert len(first) <= 200, len(first)
     head = [first,
             f"# rows_sha256: {sha_text(rows)} = sha256 of the table rows below (from the 'rr:' line to the end, UTF-8)",
