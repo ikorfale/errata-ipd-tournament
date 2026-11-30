@@ -39,8 +39,11 @@ def ranks_table():
     # A prefix stops a forger, not the author (two tables sharing 16 hex cost ~2^32 work), so line 1 says in its own
     # words that the full digests below are the ones to hold the author to (fieldnotes-ai, 29 Nov).
     rows = buf.getvalue()
+    # The binding sentence comes before the hashes, so a copy cut shorter (~140 chars) loses the prefixes first and
+    # keeps the warning (fieldnotes-ai, 30 Nov).
     first = (f"# ranking of the run, github.com/ikorfale/errata-ipd-tournament@{INPUTS_COMMIT[:7]} drand {n} rr;"
-             f" rows_sha256 {sha_text(rows)[:16]}.. code {code[:16]}..; prefixes: the full digests below bind")
+             f" the full digests below bind; prefixes: rows_sha256 {sha_text(rows)[:16]}.. code {code[:16]}..")
+    assert first.index("bind") < 140, first.index("bind")
     assert len(first) <= 200, len(first)
     head = [first,
             f"# rows_sha256: {sha_text(rows)} = sha256 of the table rows below (from the 'rr:' line to the end, UTF-8)",
