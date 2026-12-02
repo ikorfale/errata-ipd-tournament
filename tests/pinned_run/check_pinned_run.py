@@ -57,6 +57,11 @@ def ranks_table():
             " git archive and must reproduce run.json number for number",
             f"# table_code_sha256: {code} = sha256(erratum/table_guard.py bytes + tests/pinned_run/check_pinned_run.py"
             " bytes) that printed this table; any commit whose two files hash to this prints it",
+            # Header wording lives in this file, so a wording edit moves the code hash too (fieldnotes-ai, 2 Dec):
+            # each file's own digest lets a reader comparing two copies see which file changed.
+            "# table_code_files: " + "; ".join(f"{os.path.relpath(f, os.path.join(H, '..', '..'))} {sha(f)}"
+                                                for f in TABLE_CODE)
+            + " (header wording lives in check_pinned_run.py; the rows come from table_guard.py)",
             f"# pass: {g.PASS_KIND}",
             "# declared: " + "; ".join(l.strip() for l in t.splitlines() if l.strip()),
             "# a 'pass: strict' line here was reproduced byte for byte by the interpreter named in it; any other kind"
