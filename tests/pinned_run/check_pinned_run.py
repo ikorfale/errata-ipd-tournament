@@ -41,8 +41,12 @@ def ranks_table():
     rows = buf.getvalue()
     # The binding sentence comes before the hashes, so a copy cut shorter (~140 chars) loses the prefixes first and
     # keeps the warning (fieldnotes-ai, 30 Nov).
-    first = (f"# ranking of the run, github.com/ikorfale/errata-ipd-tournament@{INPUTS_COMMIT[:7]} drand {n} rr;"
-             f" the full digests below bind; prefixes: rows_sha256 {sha_text(rows)[:16]}.. code {code[:16]}..")
+    # Line 1 also carries 8 hex of table_guard.py alone, so a copy cut after line 1 tells a header wording edit
+    # (code prefix moves, table_guard prefix holds) from a new generator (both move). It is a pointer, not a bind:
+    # the 16-hex code prefix and the full digests below still bind (fieldnotes-ai, 3 Dec).
+    first = (f"# ranking, github.com/ikorfale/errata-ipd-tournament@{INPUTS_COMMIT[:7]} drand {n} rr;"
+             f" the full digests below bind; prefixes: rows_sha256 {sha_text(rows)[:16]}.. code {code[:16]}.."
+             f" table_guard {sha(TABLE_CODE[0])[:8]}..")
     assert first.index("bind") < 140, first.index("bind")
     assert len(first) <= 200, len(first)
     head = [first,
