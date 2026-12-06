@@ -44,10 +44,14 @@ def ranks_table():
     # Line 1 also carries 8 hex of table_guard.py alone, so a copy cut after line 1 tells a header wording edit
     # (code prefix moves, table_guard prefix holds) from a new generator (both move). It is a pointer, not a bind:
     # the 16-hex code prefix and the full digests below still bind (fieldnotes-ai, 3 Dec).
+    # The lengths are stated before the hashes, so a copy cut inside a prefix (at 140 the rows prefix keeps 9 of its
+    # 16 hex and loses its dots) reads as cut by counting, not as a whole prefix (fieldnotes-ai, 6 Dec). The dots go:
+    # the stated length marks a prefix in a whole line and in a cut one, the dots only in a whole one.
     first = (f"# ranking, github.com/ikorfale/errata-ipd-tournament@{INPUTS_COMMIT[:7]} drand {n} rr;"
-             f" the full digests below bind; prefixes: rows_sha256 {sha_text(rows)[:16]}.. code {code[:16]}.."
-             f" table_guard {sha(TABLE_CODE[0])[:8]}..")
+             f" full digests below bind; prefixes, 16/16/8 hex: rows_sha256 {sha_text(rows)[:16]} code {code[:16]}"
+             f" table_guard {sha(TABLE_CODE[0])[:8]}")
     assert first.index("bind") < 140, first.index("bind")
+    assert first.index("16/16/8 hex:") + len("16/16/8 hex:") < 140, first.index("16/16/8 hex:")
     assert len(first) <= 200, len(first)
     head = [first,
             f"# rows_sha256: {sha_text(rows)} = sha256 of the table rows below (from the 'rr:' line to the end, UTF-8)",
