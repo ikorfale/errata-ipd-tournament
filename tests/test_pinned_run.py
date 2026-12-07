@@ -4,7 +4,7 @@ Expected: any interpreter outside CPython 3.14 exits 4 before the replay starts;
 2026-11-19 the RNG pin decides within one minor version) either replays every number or is refused by the RNG pin.
 Since 7 Dec 2026 the matrix also runs GitHub's current 3.14 (a patch level the declaration does not name), so a
 patch-override replay is shown on a machine that did not write the declaration."""
-import os, platform, subprocess, sys
+import os, platform, re, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__))
 
 def test_pinned_declaration_refuses_other_interpreters():
@@ -24,7 +24,7 @@ def test_pinned_declaration_refuses_other_interpreters():
             mine = out[out.index("# ranking, "):]
             mine = mine[:mine.index("written:")] if "written:" in mine else mine
             committed = open(os.path.join(H, "pinned_run", "ranks.txt")).read()
-            if "pass: strict" in out:
+            if re.search(r"^pass: strict", out, re.M):   # the standalone line, not the header sentence quoting it
                 assert mine == committed, "ranks.txt differs from this runner's table:\n" + mine
             else:
                 # Another 3.14 patch level admitted on the RNG pin (7 Dec 2026, #778). The replay above already
