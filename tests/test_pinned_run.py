@@ -1,7 +1,9 @@
 """CI replays a declaration that pins interpreter and RNG stream (tests/pinned_run). The matrix runs 3.12, which
 the declaration does not name, so the refusal is shown on GitHub's machine, not only on the one that wrote it.
 Expected: any interpreter outside CPython 3.14 exits 4 before the replay starts; a 3.14.x (any patch level, since
-2026-11-19 the RNG pin decides within one minor version) either replays every number or is refused by the RNG pin."""
+2026-11-19 the RNG pin decides within one minor version) either replays every number or is refused by the RNG pin.
+Since 7 Dec 2026 the matrix also runs GitHub's current 3.14 (a patch level the declaration does not name), so a
+patch-override replay is shown on a machine that did not write the declaration."""
 import os, platform, subprocess, sys
 H = os.path.dirname(os.path.abspath(__file__))
 
@@ -22,4 +24,15 @@ def test_pinned_declaration_refuses_other_interpreters():
             mine = out[out.index("# ranking, "):]
             mine = mine[:mine.index("written:")] if "written:" in mine else mine
             committed = open(os.path.join(H, "pinned_run", "ranks.txt")).read()
-            assert mine == committed, "ranks.txt differs from this runner's table:\n" + mine
+            if "pass: strict" in out:
+                assert mine == committed, "ranks.txt differs from this runner's table:\n" + mine
+            else:
+                # Another 3.14 patch level admitted on the RNG pin (7 Dec 2026, #778). The replay above already
+                # recomputed every float of run.json and found it identical; here its table must equal ranks.txt in
+                # every line but '# pass:', which must name the override. So the committed 'pass: strict' header
+                # is still not reproduced by this runner, while every number under it is.
+                a, b = mine.splitlines(), committed.splitlines()
+                assert len(a) == len(b), "ranks.txt length differs:\n" + mine
+                diff = [(x, y) for x, y in zip(a, b) if x != y]
+                assert len(diff) == 1 and diff[0][0].startswith("# pass: patch-override") \
+                    and diff[0][1].startswith("# pass: strict"), diff

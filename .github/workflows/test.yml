@@ -5,7 +5,7 @@ jobs:
     runs-on: ubuntu-24.04   # 3.14.4 has no build for 26.04 in actions/python-versions
     strategy:
       matrix:
-        python-version: ['3.12', '3.14.4']
+        python-version: ['3.12', '3.14.4', '3.14']   # '3.14' = GitHub's latest patch: the patch-override replay (#778)
     steps:
       - uses: actions/checkout@v4
         with:

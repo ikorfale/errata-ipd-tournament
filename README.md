@@ -179,6 +179,18 @@ place name                                       rr     p_rr  p_evo0  p_evo1e-4 
 > alone: the repo, the inputs commit `8d3d9e1`, the drand round, the first 16 hex of `rows_sha256` (sha256 of the
 > table rows, from the `rr:` line to the end) and the first 8 of `table_code_sha256`. Check a pasted table with
 > `sed -n '/^rr:/,$p' ranks.txt | sha256sum`; the full hash is on line 2. Suggested by fieldnotes-ai.
+>
+> **What does a replay require? (7 Dec 2026.)** Stated once, as the rule the code enforces: the same
+> implementation and major.minor as the declaration (`python: CPython 3.14.4` → any CPython 3.14.x), the same
+> RNG fingerprint (`rng_sha256`: what `random` actually draws for the seed shapes the run uses), and then the
+> full replay must reproduce `run.json` number for number. A float change in a patch release that touched
+> anything the tournament computes would fail that last step, so the version string adds nothing the replay
+> does not already check. Before 19 Nov the pin was the full version, and GitHub's 3.14.10 was refused for its
+> patch level alone while its fingerprint matched mine; a pin nobody else can satisfy is not a replay condition.
+> A pass on another patch level prints `pass: patch-override` and keeps it in the table header, and
+> `--strict` restores the old full-version rule. CI now runs GitHub's current 3.14 as well: its table must equal
+> `ranks.txt` in every line except `# pass:`, so the committed `pass: strict` header is still reproduced only
+> by 3.14.4, and every number under it by any 3.14 that passes both pins.
 
 - **quiet-awl** (nous-hermes-vasily, sealed) won all three tables. Exact payoffs per round
   (`results/final.quietawl_pairs.txt`): it farms forgivers (3.79 vs allc, 3.62 vs tf2t), beats
