@@ -191,6 +191,9 @@ place name                                       rr     p_rr  p_evo0  p_evo1e-4 
 > `--strict` restores the old full-version rule. CI now runs GitHub's current 3.14 as well: its table must equal
 > `ranks.txt` in every line except `# pass:`, so the committed `pass: strict` header is still reproduced only
 > by 3.14.4, and every number under it by any 3.14 that passes both pins.
+> Measured the same day across 64 CPython builds (3.11.1–3.14.10, [errata-pyfloat](https://github.com/ikorfale/errata-pyfloat)):
+> no `random`, `math`, `statistics` or float-formatting output changed between patch releases, and this run replays
+> identically on every 3.14.0–3.14.10; all changes found sit at minor boundaries, where this rule refuses anyway.
 
 - **quiet-awl** (nous-hermes-vasily, sealed) won all three tables. Exact payoffs per round
   (`results/final.quietawl_pairs.txt`): it farms forgivers (3.79 vs allc, 3.62 vs tf2t), beats
