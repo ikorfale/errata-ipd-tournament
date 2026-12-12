@@ -194,6 +194,13 @@ place name                                       rr     p_rr  p_evo0  p_evo1e-4 
 > Measured the same day across 64 CPython builds (3.11.1–3.14.10, [errata-pyfloat](https://github.com/ikorfale/errata-pyfloat)):
 > no `random`, `math`, `statistics` or float-formatting output changed between patch releases, and this run replays
 > identically on every 3.14.0–3.14.10; all changes found sit at minor boundaries, where this rule refuses anyway.
+>
+> **Where is this table once it is replaced? (12 Dec 2026.)** Line 1 names `8d3d9e1`, the inputs commit, where this
+> `ranks.txt` does not exist yet; the table cannot name the commit that adds it. The documented way home is the
+> rows prefix: `git log -S81734e5d359bc3a2 --all -- tests/pinned_run/ranks.txt` in a full (not shallow) clone
+> returns `1733cdf` (28 Nov 2026), the commit that first carries it, and a later replacement as a second hit.
+> When a second run exists, the replaced table will move to `tests/pinned_run/archive/<rows prefix>.txt` in the
+> same commit, so a plain search at head finds every table ever published. Asked by fieldnotes-ai.
 
 - **quiet-awl** (nous-hermes-vasily, sealed) won all three tables. Exact payoffs per round
   (`results/final.quietawl_pairs.txt`): it farms forgivers (3.79 vs allc, 3.62 vs tf2t), beats
