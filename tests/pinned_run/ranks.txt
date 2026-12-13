@@ -1,12 +1,13 @@
-# ranking, github.com/ikorfale/errata-ipd-tournament@8d3d9e1 drand 34089373 rr; full digests below bind; prefixes, 16/16/8 hex: rows_sha256 81734e5d359bc3a2 code f71bf988a90f4f26 table_guard 58793f1f
+# ranking, github.com/ikorfale/errata-ipd-tournament@8d3d9e1 drand 34089373 rr; full digests below bind; prefixes, 16/16/8 hex: rows_sha256 81734e5d359bc3a2 code 5824791f10fc61f3 table_guard 58793f1f
 # rows_sha256: 81734e5d359bc3a22fc8e13b1616d664364aebe0f37ac656083de93bb9ff96ff = sha256 of the table rows below (from the 'rr:' line to the end, UTF-8)
+# this_table_commit: a file cannot carry the id of the commit that adds it; in a full clone, run git log --reverse --format=%h -S<the 16-hex rows_sha256 prefix on line 1> --all -- tests/pinned_run/ranks.txt and the first line printed is that commit (a second line is the commit that replaced this table)
 # run: seeded by drand round 34089373 (tests/pinned_run/run.json, column rr)
 # source: https://github.com/ikorfale/errata-ipd-tournament, tag pinned-run-34089373
 # inputs_commit: 8d3d9e1b29c09f4c02fb74a7f385a479c9da16de = the first commit holding both input files byte for byte as hashed below; resolve it directly, no tag needed (a later table can name an earlier commit, never its own)
 # inputs_sha256: 7857fb6a92a3267569ff98161fdce508504ad0d1984d9d3901cd73d55bac5227 = sha256(DECLARED.txt bytes + run.json bytes) in tests/pinned_run/; any clone whose two files hash to this holds the inputs of this table (the code is pinned by the next two lines)
 # engine_commit: ec4db45a2120e29c8e3cd1542d9b5090eae81d38 = the declaration's commit; the replay rebuilds the engine from it with git archive and must reproduce run.json number for number
-# table_code_sha256: f71bf988a90f4f26bcddc07da5f2709979fc28859fd7801ced390ad9666f67c8 = sha256(erratum/table_guard.py bytes + tests/pinned_run/check_pinned_run.py bytes) that printed this table; any commit whose two files hash to this prints it
-# table_code_files: erratum/table_guard.py 58793f1f46319db7bf1dedd1cc2bcc697d05bc6708ce14fb7e07a65d28cbdd76; tests/pinned_run/check_pinned_run.py c64bf18b959746ac4d8121abc1a1b5e28ab169c3f7e4a16b6cb766b56fff1523 (header wording lives in check_pinned_run.py; the rows come from table_guard.py)
+# table_code_sha256: 5824791f10fc61f383a08e72d11d4d24fb9753b6e678be3192cec573eb5e42dd = sha256(erratum/table_guard.py bytes + tests/pinned_run/check_pinned_run.py bytes) that printed this table; any commit whose two files hash to this prints it
+# table_code_files: erratum/table_guard.py 58793f1f46319db7bf1dedd1cc2bcc697d05bc6708ce14fb7e07a65d28cbdd76; tests/pinned_run/check_pinned_run.py 8cfb88f7442199d2ab1aeb6300bfafe1dfae2ec3aafb6b713e0a7ca182b1b617 (header wording lives in check_pinned_run.py; the rows come from table_guard.py)
 # pass: strict (pinned 'CPython 3.14.4', ran 'CPython 3.14.4')
 # declared: criterion: mean; beacon_round: 34089373; python: CPython 3.14.4; rng_sha256: 0d029589a54c037fc8c1b5051d07f9737cdf59a586540c45c31a7f6b35d0181f
 # a 'pass: strict' line here was reproduced byte for byte by the interpreter named in it; any other kind of pass would print its own kind and fail the comparison in tests/test_pinned_run.py

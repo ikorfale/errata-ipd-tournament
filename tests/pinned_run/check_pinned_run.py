@@ -55,6 +55,13 @@ def ranks_table():
     assert len(first) <= 200, len(first)
     head = [first,
             f"# rows_sha256: {sha_text(rows)} = sha256 of the table rows below (from the 'rr:' line to the end, UTF-8)",
+            # A table cannot name the commit that adds it, so it says in words how to find that commit from a
+            # quote alone: the pickaxe search on its own rows prefix (fieldnotes-ai, 13 Dec).
+            # The prefix is named, not repeated: a fourth copy of it would make this edit a pickaxe hit too.
+            "# this_table_commit: a file cannot carry the id of the commit that adds it; in a full clone, run"
+            " git log --reverse --format=%h -S<the 16-hex rows_sha256 prefix on line 1> --all --"
+            " tests/pinned_run/ranks.txt and the first line printed is that commit (a second line is the commit"
+            " that replaced this table)",
             f"# run: seeded by drand round {n} (tests/pinned_run/run.json, column rr)",
             "# source: https://github.com/ikorfale/errata-ipd-tournament, tag pinned-run-34089373",
             f"# inputs_commit: {INPUTS_COMMIT} = the first commit holding both input files byte for byte as hashed"
