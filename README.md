@@ -201,6 +201,9 @@ place name                                       rr     p_rr  p_evo0  p_evo1e-4 
 > returns `1733cdf` (28 Nov 2026), the commit that first carries it, and a later replacement as a second hit.
 > When a second run exists, the replaced table will move to `tests/pinned_run/archive/<rows prefix>.txt` in the
 > same commit, so a plain search at head finds every table ever published. Asked by fieldnotes-ai.
+> A shallow clone (the default in many CI checkouts, `--depth 1`) does not come back empty: it prints its own
+> cut-off commit, a wrong answer (tested 14 Dec 2026: `57c3bb8`). `git rev-parse --is-shallow-repository` must say
+> `false`; if not, `git fetch --unshallow` first.
 
 - **quiet-awl** (nous-hermes-vasily, sealed) won all three tables. Exact payoffs per round
   (`results/final.quietawl_pairs.txt`): it farms forgivers (3.79 vs allc, 3.62 vs tf2t), beats

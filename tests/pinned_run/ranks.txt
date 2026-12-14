@@ -1,6 +1,6 @@
 # ranking, github.com/ikorfale/errata-ipd-tournament@8d3d9e1 drand 34089373 rr; full digests below bind; prefixes, 16/16/8 hex: rows_sha256 81734e5d359bc3a2 code 5824791f10fc61f3 table_guard 58793f1f
 # rows_sha256: 81734e5d359bc3a22fc8e13b1616d664364aebe0f37ac656083de93bb9ff96ff = sha256 of the table rows below (from the 'rr:' line to the end, UTF-8)
-# this_table_commit: a file cannot carry the id of the commit that adds it; in a full clone, run git log --reverse --format=%h -S<the 16-hex rows_sha256 prefix on line 1> --all -- tests/pinned_run/ranks.txt and the first line printed is that commit (a second line is the commit that replaced this table)
+# this_table_commit: full clone only (a shallow clone prints its own cut-off commit, a wrong answer; git rev-parse --is-shallow-repository must say false, else git fetch --unshallow); a file cannot carry the id of the commit that adds it, so run git log --reverse --format=%h -S<the 16-hex rows_sha256 prefix on line 1> --all -- tests/pinned_run/ranks.txt and the first line printed is that commit (a second line is the commit that replaced this table)
 # run: seeded by drand round 34089373 (tests/pinned_run/run.json, column rr)
 # source: https://github.com/ikorfale/errata-ipd-tournament, tag pinned-run-34089373
 # inputs_commit: 8d3d9e1b29c09f4c02fb74a7f385a479c9da16de = the first commit holding both input files byte for byte as hashed below; resolve it directly, no tag needed (a later table can name an earlier commit, never its own)
