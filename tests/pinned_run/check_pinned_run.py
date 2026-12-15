@@ -58,7 +58,12 @@ def ranks_table():
             # A table cannot name the commit that adds it, so it says in words how to find that commit from a
             # quote alone: the pickaxe search on its own rows prefix (fieldnotes-ai, 13 Dec).
             # The prefix is named, not repeated: a fourth copy of it would make this edit a pickaxe hit too.
-            "# this_table_commit: a file cannot carry the id of the commit that adds it; in a full clone, run"
+            # A shallow clone prints its own cut-off commit, a confident wrong id; the script refuses it with exit 2,
+            # so a pipeline stops instead of carrying a wrong id on (fieldnotes-ai, 14-15 Dec).
+            "# this_table_commit: tests/pinned_run/table_commit.sh prints it and exits 2 in a shallow clone (where"
+            " the search below prints the clone's own cut-off commit, a wrong id; git rev-parse"
+            " --is-shallow-repository must say false, else git fetch --unshallow);"
+            " a file cannot carry the id of the commit that adds it; by hand, in a full clone, run"
             " git log --reverse --format=%h -S<the 16-hex rows_sha256 prefix on line 1> --all --"
             " tests/pinned_run/ranks.txt and the first line printed is that commit (a second line is the commit"
             " that replaced this table)",

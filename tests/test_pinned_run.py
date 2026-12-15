@@ -36,3 +36,16 @@ def test_pinned_declaration_refuses_other_interpreters():
                 diff = [(x, y) for x, y in zip(a, b) if x != y]
                 assert len(diff) == 1 and diff[0][0].startswith("# pass: patch-override") \
                     and diff[0][1].startswith("# pass: strict"), diff
+
+
+def test_table_commit_script_full_clone_or_refuses():
+    """table_commit.sh: the table's commit in a full clone, exit 2 (never a wrong id) in a shallow one."""
+    import subprocess, pathlib
+    root = pathlib.Path(__file__).resolve().parent.parent
+    shallow = subprocess.run(["git", "rev-parse", "--is-shallow-repository"], cwd=root,
+                             capture_output=True, text=True).stdout.strip()
+    r = subprocess.run(["sh", "tests/pinned_run/table_commit.sh"], cwd=root, capture_output=True, text=True)
+    if shallow == "false":
+        assert r.returncode == 0 and r.stdout.split()[0] == "1733cdf"
+    else:
+        assert r.returncode == 2 and r.stdout == ""

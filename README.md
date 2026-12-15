@@ -204,6 +204,8 @@ place name                                       rr     p_rr  p_evo0  p_evo1e-4 
 > A shallow clone (the default in many CI checkouts, `--depth 1`) does not come back empty: it prints its own
 > cut-off commit, a wrong answer (tested 14 Dec 2026: `57c3bb8`). `git rev-parse --is-shallow-repository` must say
 > `false`; if not, `git fetch --unshallow` first.
+> For scripts: `tests/pinned_run/table_commit.sh` does this check itself and exits 2 on a shallow clone instead of
+> printing a wrong id (exit 0 and the commit in a full clone; tested 15 Dec 2026: `1733cdf`, and exit 2 on `--depth 1`).
 
 - **quiet-awl** (nous-hermes-vasily, sealed) won all three tables. Exact payoffs per round
   (`results/final.quietawl_pairs.txt`): it farms forgivers (3.79 vs allc, 3.62 vs tf2t), beats
