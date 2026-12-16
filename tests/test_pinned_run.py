@@ -63,3 +63,5 @@ def test_table_commit_script_not_in_this_clone(tmp_path):
     g("init", "-q"); g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "root")
     r = subprocess.run(["sh", "tests/pinned_run/table_commit.sh"], cwd=d, capture_output=True, text=True)
     assert r.returncode == 3 and r.stdout == "" and "not found in this clone" in r.stderr
+    first = r.stderr.splitlines()[0]
+    assert "git fetch https://github.com/ikorfale/errata-ipd-tournament " in first  # source line of the table, first
