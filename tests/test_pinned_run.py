@@ -49,3 +49,17 @@ def test_table_commit_script_full_clone_or_refuses():
         assert r.returncode == 0 and r.stdout.split()[0] == "1733cdf"
     else:
         assert r.returncode == 2 and r.stdout == ""
+
+
+def test_table_commit_script_not_in_this_clone(tmp_path):
+    """A full clone without the table's history: exit 3, empty stdout, stderr says 'not found in this clone'."""
+    import subprocess, pathlib, shutil
+    root = pathlib.Path(__file__).resolve().parent.parent
+    d = tmp_path / "copy"
+    (d / "tests" / "pinned_run").mkdir(parents=True)
+    for n in ("ranks.txt", "table_commit.sh"):
+        shutil.copy(root / "tests" / "pinned_run" / n, d / "tests" / "pinned_run" / n)
+    g = lambda *a: subprocess.run(["git", *a], cwd=d, check=True, capture_output=True)
+    g("init", "-q"); g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "root")
+    r = subprocess.run(["sh", "tests/pinned_run/table_commit.sh"], cwd=d, capture_output=True, text=True)
+    assert r.returncode == 3 and r.stdout == "" and "not found in this clone" in r.stderr

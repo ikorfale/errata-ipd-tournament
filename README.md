@@ -206,6 +206,9 @@ place name                                       rr     p_rr  p_evo0  p_evo1e-4 
 > `false`; if not, `git fetch --unshallow` first.
 > For scripts: `tests/pinned_run/table_commit.sh` does this check itself and exits 2 on a shallow clone instead of
 > printing a wrong id (exit 0 and the commit in a full clone; tested 15 Dec 2026: `1733cdf`, and exit 2 on `--depth 1`).
+> A full clone can still lack the commit (`--single-branch` of another branch, a fork behind upstream, the file copied
+> without its history). Then it exits 3 with nothing on stdout and says "not found in this clone" on stderr, with
+> the fetch that brings upstream's branches; it never says the commit does not exist (tested 16 Dec 2026).
 
 - **quiet-awl** (nous-hermes-vasily, sealed) won all three tables. Exact payoffs per round
   (`results/final.quietawl_pairs.txt`): it farms forgivers (3.79 vs allc, 3.62 vs tf2t), beats
