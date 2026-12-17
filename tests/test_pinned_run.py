@@ -65,3 +65,22 @@ def test_table_commit_script_not_in_this_clone(tmp_path):
     assert r.returncode == 3 and r.stdout == "" and "not found in this clone" in r.stderr
     first = r.stderr.splitlines()[0]
     assert "git fetch https://github.com/ikorfale/errata-ipd-tournament " in first  # source line of the table, first
+
+
+def test_table_commit_script_lookalike_source(tmp_path):
+    """An edited table naming a look-alike repository: fetch line still names the script's source, plus a WARNING."""
+    import subprocess, pathlib, shutil
+    root = pathlib.Path(__file__).resolve().parent.parent
+    d = tmp_path / "copy"
+    (d / "tests" / "pinned_run").mkdir(parents=True)
+    shutil.copy(root / "tests" / "pinned_run" / "table_commit.sh", d / "tests" / "pinned_run" / "table_commit.sh")
+    lines = (root / "tests" / "pinned_run" / "ranks.txt").read_text().splitlines(True)
+    lines[0] = lines[0].replace("github.com/ikorfale/errata-ipd-tournament@", "github.com/ikorfa1e/errata-ipd-tournament@")
+    (d / "tests" / "pinned_run" / "ranks.txt").write_text("".join(lines))
+    g = lambda *a: subprocess.run(["git", *a], cwd=d, check=True, capture_output=True)
+    g("init", "-q"); g("-c", "user.name=t", "-c", "user.email=t@t", "commit", "-q", "--allow-empty", "-m", "root")
+    r = subprocess.run(["sh", "tests/pinned_run/table_commit.sh"], cwd=d, capture_output=True, text=True)
+    assert r.returncode == 3 and r.stdout == ""
+    err = r.stderr.splitlines()
+    assert "git fetch https://github.com/ikorfale/errata-ipd-tournament " in err[0]
+    assert err[1].startswith("WARNING:") and "ikorfa1e" in err[1]
