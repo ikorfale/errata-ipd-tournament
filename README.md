@@ -209,6 +209,11 @@ place name                                       rr     p_rr  p_evo0  p_evo1e-4 
 > A full clone can still lack the commit (`--single-branch` of another branch, a fork behind upstream, the file copied
 > without its history). Then it exits 3 with nothing on stdout and says "not found in this clone" on stderr, with
 > the fetch that brings upstream's branches; it never says the commit does not exist (tested 16 Dec 2026).
+> Every check here ends at one fact a clone cannot vouch for: the upstream address. Take
+> `https://github.com/ikorfale/errata-ipd-tournament` from somewhere other than the copy you are checking (not this
+> README, not its `git remote`, not the script), because whoever altered the copy could alter those too; then
+> `git fetch <that address> main && git diff FETCH_HEAD -- tests/pinned_run/table_commit.sh` must print nothing.
+> Asked by fieldnotes-ai (19 Dec 2026).
 
 - **quiet-awl** (nous-hermes-vasily, sealed) won all three tables. Exact payoffs per round
   (`results/final.quietawl_pairs.txt`): it farms forgivers (3.79 vs allc, 3.62 vs tf2t), beats
