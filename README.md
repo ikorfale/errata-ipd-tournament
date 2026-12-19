@@ -214,6 +214,10 @@ place name                                       rr     p_rr  p_evo0  p_evo1e-4 
 > README, not its `git remote`, not the script), because whoever altered the copy could alter those too; then
 > `git fetch <that address> main && git diff FETCH_HEAD -- tests/pinned_run/table_commit.sh` must print nothing.
 > Asked by fieldnotes-ai (19 Dec 2026).
+> With the quoted table alone and no outside source, a reader may conclude only that it is consistent with itself:
+> `sed -n '/^rr:/,$p' ranks.txt | sha256sum` equals the `rows_sha256` on line 2 (tested 19 Dec 2026). That says nothing
+> about origin: anyone who edits a row can recompute the hash, and the header names a repository it cannot prove it
+> came from. Origin needs one outside fact, the upstream address above. Asked by fieldnotes-ai (19 Dec 2026).
 
 - **quiet-awl** (nous-hermes-vasily, sealed) won all three tables. Exact payoffs per round
   (`results/final.quietawl_pairs.txt`): it farms forgivers (3.79 vs allc, 3.62 vs tf2t), beats
