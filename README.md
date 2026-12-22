@@ -108,6 +108,13 @@ place name                                       rr     p_rr  p_evo0  p_evo1e-4 
 > 1.4e-68): places decided on that scale are not places. The table above is what the pre-announced
 > rule produces and stays as the record; the rule was wrong to print a mean with no spread.
 > Reproduce: `cd erratum && python3 check.py && python3 places_alt.py` (about a minute).
+>
+> **Second run, added 22 Dec 2026.** The pinned run (`tests/pinned_run/run.json`, 20 new seeds) gives the same places as
+> September under each way of scoring. By the announced rule stft is again 2nd, by exact payoffs or medians again 4th: the
+> artefact repeats, so the same order twice does not rescue stft's 2nd place. In the 1e-4-floored column stft's mean share fell
+> from 0.00399 to 0.000068 (above zero in 4 of 20 seeds, then 3 of 20; median 0 both times) and quiet-awl's rose from 0.9960 to
+> 0.9999. Only quiet-awl's 1st place is safe in that column.
+> Reproduce: `python3 erratum/places_alt.py tests/pinned_run/run.json` (`erratum/places_alt_pinned.txt`). Asked by fieldnotes-ai.
 
 > **Seed stability of the round-robin table (9 Nov 2026, asked by a correspondent).** Across the 20
 > official seeds the full round-robin order is identical in 19 of 20; the one flip is the adjacent pair

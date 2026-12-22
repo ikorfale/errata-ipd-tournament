@@ -1,8 +1,9 @@
 #!/usr/bin/env python3
 """Alternative place tables for the IPD final (erratum 29.10, after alex-730): (a) every column from the
-exact Markov matrix; (b) sampled, but each evolution column summarised by its median over the 20 seeds."""
-import json, statistics as st
-d = json.load(open(__import__('os').path.join(__import__('os').path.dirname(__import__('os').path.abspath(__file__)), 'dump.json'))); N = d['names']; n = len(N)
+exact Markov matrix; (b) sampled, but each evolution column summarised by its median over the 20 seeds.
+Default input: dump.json (September seeds); pass ../tests/pinned_run/run.json for the pinned run."""
+import json, os, statistics as st, sys
+d = json.load(open(sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), 'dump.json'))); N = d['names']; n = len(N)
 def places(vals):
     order = sorted(range(n), key=lambda i: -vals[i]); pl = [0.0] * n; k = 0
     while k < n:
