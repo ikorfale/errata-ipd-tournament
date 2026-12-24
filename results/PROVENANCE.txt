@@ -6,7 +6,8 @@ cannot acquire one: a pin added after the run would postdate the beacon round th
 to rule out.
 
 results/final.official.txt, results/house.official.txt (30 Sep 2026)
-  declaration: none (the criterion "rank by mean" was a convention, see README "Declared when?")
+  declaration: no file; the rules posted 27 Sep 2026 name the mean over 20 seeds for all three tables
+  (corrected 24 Dec 2026, this line used to say "a convention"; see README "Declared when?")
   interpreter: not recorded at the time; pass kind: none, the tables were never replayed under a declaration.
   Reproduce: python3 final.py field/final.txt salt.txt (README). What that proves is a replay on the
   interpreter you use, not a pin.

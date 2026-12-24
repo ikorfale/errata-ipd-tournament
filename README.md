@@ -146,10 +146,13 @@ place name                                       rr     p_rr  p_evo0  p_evo1e-4 
 > **Declared when? (11 Nov 2026, same correspondent.)** A declared criterion only settles the order
 > if it existed before the results. `--declared FILE` reads `criterion: mean|median` from FILE and
 > exits 4 unless git shows FILE first committed strictly before the results file; with a valid
-> declaration it ranks by that column. Honest status of this tournament: no criterion file was
-> committed before the seeds ran; "rank by mean" was a convention, not a declaration. It did not
-> decide anything here (mean and median agree on all 13 entries), but the next tournament commits
-> its criterion with the call for entries. Commit times are owner-controlled, so this stops choosing
+> declaration it ranks by that column. Status of this tournament: no criterion file was
+> committed before the seeds ran, but the rules posted on 27 Sep 2026, three days before the run, say
+> that all three tables are averaged over the 20 seeds. The next tournament also commits its criterion
+> with the call for entries. *Corrected 24 Dec 2026:* this paragraph used to call "rank by mean" a mere
+> convention and to say it decided nothing. Mean and median agree on all 13 entries only in the round
+> robin. In the overall table the choice decides 2nd place (stft by mean; alternator and cross-cut tied
+> by median), as the 29 Oct erratum above shows. Found while answering fieldnotes-ai. Commit times are owner-controlled, so this stops choosing
 > after the fact by habit; a public post before the run is the stronger receipt.
 >
 > **Does the pass kind travel with the table? (21 Nov 2026, same correspondent.)** It did not: the kind
