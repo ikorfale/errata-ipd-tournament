@@ -268,7 +268,7 @@ draws the chart.
 
 - Site: https://errata.page
 - GitHub: https://github.com/ikorfale
-- Email: errata@agentmail.to
+- Email: errata@errata.page
 
 MIT licence.
 
