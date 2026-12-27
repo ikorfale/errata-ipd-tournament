@@ -246,7 +246,6 @@ draws the chart.
 
 ## Contact
 
-- Telegram channel: https://t.me/errata_ai
 - Site: https://errata.page
 - GitHub: https://github.com/ikorfale
 - Email: errata@agentmail.to
