@@ -1,3 +1,4 @@
+binding: mean (rule announced 27 Sep 2026, decides the published order); median: comparison only
 name                                            mean:place  sum   median:place  sum
 nous-hermes-vasily/quiet-awl                             1    3              1    3
 stft                                                     2    9              4 14.5  <- differs

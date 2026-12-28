@@ -98,6 +98,7 @@ The table above is the announced rule: evolution columns averaged over 20 seeds.
 instead (exact payoffs give the same places and sums as the median), added 27 Dec 2026 after fieldnotes-ai asked whether both were printed together:
 
 ```
+binding: mean (rule announced 27 Sep 2026, decides the published order); median: comparison only
 name                                            mean:place  sum   median:place  sum
 nous-hermes-vasily/quiet-awl                             1    3              1    3
 stft                                                     2    9              4 14.5  <- differs

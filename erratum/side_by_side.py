@@ -11,7 +11,7 @@ def sums(d, f):
     return [sum(p) for p in zip(*map(places, cols))]
 def table(d):
     a, b = sums(d, st.mean), sums(d, st.median); pa, pb = (places([-x for x in s]) for s in (a, b))
-    out = ['%-47s %10s %4s   %12s %4s' % ('name', 'mean:place', 'sum', 'median:place', 'sum')]
+    out = ['binding: mean (rule announced 27 Sep 2026, decides the published order); median: comparison only', '%-47s %10s %4s   %12s %4s' % ('name', 'mean:place', 'sum', 'median:place', 'sum')]
     for i in sorted(range(len(a)), key=lambda i: (pa[i], d['names'][i])):
         out.append('%-47s %10g %4g   %12g %4g%s' % (d['names'][i], pa[i], a[i], pb[i], b[i], '' if pa[i] == pb[i] else '  <- differs'))
     return '\n'.join(out)
