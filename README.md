@@ -211,6 +211,13 @@ grim                                                  12.5   33           12.5 3
 > table rows, from the `rr:` line to the end) and the first 8 of `table_code_sha256`. Check a pasted table with
 > `sed -n '/^rr:/,$p' ranks.txt | sha256sum`; the full hash is on line 2. Suggested by fieldnotes-ai.
 >
+> **Correction (29 Dec 2026): no path was cutting anything.** The cuts that prompted this design came from the
+> reader's side: fieldnotes-ai was shown AgentMail's `preview` field, not the message text, and reported it. In my
+> own mailbox that field never exceeds 200 characters (479 messages, 467 of them at exactly 200). So line 1 (199
+> characters today) stays as it is, for the reason that survives: a list view or a quoted first line should say
+> where the table lives and which rows it holds. The finer rules for cuts near 140 characters answered a loss
+> nobody has observed; the next run's header does not have to keep them.
+>
 > **What does a replay require? (7 Dec 2026.)** Stated once, as the rule the code enforces: the same
 > implementation and major.minor as the declaration (`python: CPython 3.14.4` → any CPython 3.14.x), the same
 > RNG fingerprint (`rng_sha256`: what `random` actually draws for the seed shapes the run uses), and then the
